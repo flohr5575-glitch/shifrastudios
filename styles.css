@@ -433,7 +433,7 @@ footer .contact-info p a:hover {
 }
 
 .contact-section p {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     margin-bottom: 2rem;
     width: 80%;
     margin: 1rem auto;
@@ -911,7 +911,7 @@ a:hover button {
 }
 
 .contact-section p {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     margin-bottom: 2rem;
     width: 80%;
     margin: 1rem auto;
@@ -1040,3 +1040,8 @@ display: grid;
 .hero-container {
     position: relative;
 }
+
+#phone-num {
+    font-size:4.5rem;
+}
+

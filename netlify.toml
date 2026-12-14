@@ -1,0 +1,42 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/auth/login"
+  to = "/.netlify/functions/admin-api?route=login"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/callback"
+  to = "/.netlify/functions/admin-api?route=callback"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/auth/logout"
+  to = "/.netlify/functions/admin-api?route=logout"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/session"
+  to = "/.netlify/functions/admin-api?route=session"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/content"
+  to = "/.netlify/functions/admin-api?route=content"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/upload"
+  to = "/.netlify/functions/admin-api?route=upload"
+  status = 200
+  force = true

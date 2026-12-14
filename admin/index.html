@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Shifra Studios · Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Shifra Studios home"><span class="brand-mark">S</span><span>Shifra Studios <small>CONTENT STUDIO</small></span></a>
+      <a class="back-link" href="/">← View website</a>
+    </header>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section id="signed-out" class="welcome card" hidden>
+      <div class="eyebrow">PRIVATE EDITOR</div>
+      <h1>Welcome back.</h1>
+      <p>Sign in with the authorized GitHub account to update website copy and the homepage image. Changes are committed to the site repository and publish through GitHub Pages.</p>
+      <button id="login" class="button button-dark" type="button">Continue with GitHub <span aria-hidden="true">↗</span></button>
+      <p class="fine-print">Only the GitHub account configured by the site owner can edit content.</p>
+    </section>
+
+    <section id="editor" hidden>
+      <div class="intro-row">
+        <div><div class="eyebrow">SITE CONTENT</div><h1>Manage your website</h1><p class="lede">Edit the copy and contact details visitors see across your site.</p></div>
+        <button id="logout" class="button button-light" type="button">Sign out</button>
+      </div>
+      <form id="content-form">
+        <div id="fields"></div>
+        <div class="savebar"><span class="save-note">Your update will commit to GitHub. GitHub Pages may take a minute to publish it.</span><button id="save" class="button button-dark" type="submit">Save changes</button></div>
+      </form>
+    </section>
+    <footer><span>Shifra Studios Admin</span><span>Edits are saved securely to your site repository.</span></footer>
+  </main>
+  <script src="admin.js" defer></script>
+</body>
+</html>

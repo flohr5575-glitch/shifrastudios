@@ -1,0 +1,26 @@
+SHIFRA STUDIOS VISUAL EDITOR — FUNCTIONALITY UPDATE
+
+This is an incremental update for the visual editor already installed from the first patch. Upload these files over the matching paths in the same GitHub repository and commit them to main. It does not replace your site pages or change DNS.
+
+WHAT THIS UPDATE ADDS
+- Add freeform text, photo, button, section, and gallery blocks to any existing page.
+- Select, move, resize, style, duplicate, layer forward/back, or delete existing page items and new blocks.
+- Edit existing image paths, lightbox images, alt descriptions, hyperlinks, text, size, position, color, font, fill, opacity, and corner radius.
+- Manage a gallery grid: add/remove photos, reorder them, and choose columns and spacing.
+- Upload JPG, PNG, or WebP photos up to 3 MB. Uploading stores the image in the GitHub repository; the page layout remains a draft until Publish.
+- Add, rename, and delete custom pages. Custom pages are created at /pages/your-page-name/ and are added to the site's header navigation.
+- Change default site background, text color, and font.
+- Undo/redo, local browser drafts, desktop and phone preview, and an explicit publish confirmation.
+
+DRAFTS AND PUBLISHING
+Draft edits are saved to localStorage in this browser only. They are not available on another computer until published. Preview does not publish. Publish commits the layout and custom page files to GitHub; GitHub Pages then deploys them. Photo uploads are stored as site assets before layout publication and should be treated as public files.
+
+INSTALL IN THE GITHUB BROWSER
+1. Download and extract this update ZIP.
+2. Open flohr5575-glitch/shifrastudios on the main branch and choose Add file → Upload files.
+3. Upload/replace these paths: admin/visual.css, admin/visual.html, admin/visual.js, netlify/functions/layout.js, server/netlify-common.js, site-visual.js; also add admin/visual-preview.html.
+4. Preserve the folder paths and do not delete other files. If the picker cannot select folders, try dragging the extracted folders/files into GitHub's upload area. If that fails, stop and ask for the individual-file browser workflow.
+5. Commit to main. Wait for both GitHub Pages and the existing Netlify functions deployment to finish.
+6. Go to /admin, sign in, select Open visual editor, add one test block, save a draft, preview it, then publish only after it looks right.
+
+No OAuth values, API tokens, DNS, or nameserver changes are required. The existing basic Admin page's Save changes button still publishes its editable content fields directly; use the Visual Editor for its draft/preview/publish workflow.

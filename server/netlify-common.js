@@ -73,6 +73,31 @@ function requireAdmin(event) { return Boolean(readSession(event)); }
 function githubHeaders() {
   return { Authorization: `Bearer ${process.env.GITHUB_WRITE_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'Shifra-Studios-Admin' };
 }
+async function readRepoFile(path) {
+  const owner = process.env.GITHUB_OWNER || 'flohr5575-glitch';
+  const repo = process.env.GITHUB_REPO || 'shifrastudios';
+  const branch = process.env.GITHUB_BRANCH || 'main';
+  const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;
+  const response = await fetch(api, { headers: githubHeaders() });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`GitHub lookup failed (${response.status}).`);
+  const item = await response.json();
+  if (item.encoding !== 'base64' || typeof item.content !== 'string') throw new Error('GitHub returned an unreadable file.');
+  return Buffer.from(item.content, 'base64').toString('utf8');
+}
+async function deleteRepoFile(path, message) {
+  const owner = process.env.GITHUB_OWNER || 'flohr5575-glitch';
+  const repo = process.env.GITHUB_REPO || 'shifrastudios';
+  const branch = process.env.GITHUB_BRANCH || 'main';
+  const api = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+  const current = await fetch(`${api}?ref=${encodeURIComponent(branch)}`, { headers: githubHeaders() });
+  if (current.status === 404) return false;
+  if (!current.ok) throw new Error(`GitHub lookup failed (${current.status}).`);
+  const { sha } = await current.json();
+  const response = await fetch(api, { method: 'DELETE', headers: { ...githubHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ message, sha, branch }) });
+  if (!response.ok) { const info = await response.json().catch(() => ({})); throw new Error(info.message || `GitHub could not delete the file (${response.status}).`); }
+  return true;
+}
 async function writeRepoFile(path, contentBase64, message) {
   const owner = process.env.GITHUB_OWNER || 'flohr5575-glitch';
   const repo = process.env.GITHUB_REPO || 'shifrastudios';
@@ -92,4 +117,4 @@ async function writeRepoFile(path, contentBase64, message) {
   }
   return result.json();
 }
-module.exports = { json, isOptions, originAllowed, parseCookies, cookie, safeEqual, makeSession, readSession, bodyOf, requireAdmin, writeRepoFile, SESSION_COOKIE, STATE_COOKIE };
+module.exports = { json, isOptions, originAllowed, parseCookies, cookie, safeEqual, makeSession, readSession, bodyOf, requireAdmin, readRepoFile, deleteRepoFile, writeRepoFile, SESSION_COOKIE, STATE_COOKIE };

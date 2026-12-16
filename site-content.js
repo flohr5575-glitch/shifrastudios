@@ -27,8 +27,12 @@
         element.setAttribute('href', `mailto:${value}`);
       }
     });
+    window.shifraContentReady = true;
+    document.dispatchEvent(new Event('shifra:content-ready'));
   } catch (error) {
     // Keep the original HTML visible if the content file cannot be loaded.
     console.warn('Editable site content could not be loaded; using page defaults.', error);
+    window.shifraContentReady = true;
+    document.dispatchEvent(new Event('shifra:content-ready'));
   }
 })();

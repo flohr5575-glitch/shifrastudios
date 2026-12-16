@@ -1,0 +1,30 @@
+SHIFRA STUDIOS VISUAL EDITOR — PATCH NOTES
+
+This patch adds an authenticated visual editor route at /admin/visual.html. It operates on existing text, images, headings, paragraphs, and buttons across Home, About, Services overview, Contact, and the four service gallery pages. Select an item in the preview, drag it to move it, use the blue corner to resize it, or edit its text/image/style in the inspector. Includes phone-width preview.
+
+Drafts are stored in localStorage in the browser used for editing. They are not public and do not go live until Publish is clicked and confirmed. Publishing uses the existing signed-in Netlify API session and commits content/visual-layout.json to GitHub main. GitHub Pages then deploys the visual adjustments. Image uploads write the image asset to the repository immediately; the image will not be shown on the site until the layout using it is published.
+
+IMPORTANT LIMITS OF THIS FIRST CONNECTED BUILD
+- It moves/resizes/edits existing page elements. It does not yet create/delete/reorder page sections or add new pages.
+- Existing page structure, navigation, colors, fonts and responsive CSS remain the base design. Per-element styling controls are available; a global theme manager is not included.
+- Phone layout uses the existing responsive page rules; desktop move adjustments are shared, not separately authored for phones.
+- The older Admin content form's Save changes action continues to publish those fields directly. The new visual editor has the preview-before-publish flow.
+- Uploaded image files are committed as assets before the editor layout is published. Treat uploads as public website assets, never as private files.
+- No DNS, nameserver, or GitHub Pages settings need to be changed.
+
+INSTALLATION OVERVIEW
+1. Extract this patch ZIP on your computer.
+2. In the GitHub browser, open flohr5575-glitch/shifrastudios, branch main, and choose Add file → Upload files.
+3. Upload the patch files preserving their directory paths. If the picker will not select folders, try dragging the extracted folders/files from your computer into GitHub's upload area. Do not delete the repository's existing files.
+4. Commit the uploaded files to main. This triggers the existing GitHub Pages and Netlify deployments.
+5. After both deployments complete, open /admin, sign in, choose Open visual editor, and test with a small draft. The preview does not publish; Publish does.
+
+Files included
+- VISUAL-EDITOR-SETUP.txt
+- admin/index.html, admin/admin.css, admin/visual.html, admin/visual.css, admin/visual.js
+- content/visual-layout.json
+- netlify.toml
+- netlify/functions/layout.js
+- site-content.js, site-visual.js
+- index.html, about/index.html, contact/index.html, services/index.html
+- services/on-location/index.html, services/studio/index.html, services/newborn/index.html, services/milestone/index.html, thanks/index.html

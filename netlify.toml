@@ -36,6 +36,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/layout"
+  to = "/.netlify/functions/layout"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/upload"
   to = "/.netlify/functions/upload"
   status = 200

@@ -12,24 +12,24 @@
     "aboutText": "At Shifra Studios, we specialize in capturing the beauty of the world through thoughtful composition and lighting.",
     "aboutImage": "/images/logo-no-background.webp",
     "servicesHeading": "Our Services",
-    "onLocationImage": "/images/on-location/COVER PIC-small.jpg",
     "onLocationTitle": "On Location Photography",
     "onLocationText": "Capturing authentic moments and heartfelt connections against the beauty of natural landscapes.",
+    "onLocationImage": "/images/on-location/COVER PIC-small.jpg",
     "studioTitle": "Studio Photography",
-    "studioImage": "/images/studio/-5-small.jpg",
     "studioText": "Capturing elegant, distraction-free portraits that highlight your family’s bond with a classic and professional finish.",
+    "studioImage": "/images/studio/-5-small.jpg",
     "newbornTitle": "Newborn Photography",
-    "newbornImage": "/images/newborn/COVER PICTURE-small.jpg",
     "newbornText": "Captures the delicate details and quiet beauty of your baby’s earliest days.",
+    "newbornImage": "/images/newborn/COVER PICTURE-small.jpg",
     "milestoneTitle": "Milestone Photography",
-    "milestoneImage": "/images/milestone/-0-COVER PICTURE-small.jpg",
-    "milestoneText": "Captures the magic and excitement of your child’s big day with vibrant, joy-filled portraits."
+    "milestoneText": "Captures the magic and excitement of your child’s big day with vibrant, joy-filled portraits.",
+    "milestoneImage": "/images/milestone/-0-COVER PICTURE-small.jpg"
   },
   "about": {
     "studioTitle": "About The Studio",
     "studioText": "I am a dedicated photographer committed to providing a high-end, professional experience without the premium price tag. I take pride in delivering polished, high-quality images while ensuring every client receives my full attention and exceptional service from start to finish. My goal is to make professional photography accessible and stress-free, giving you stunning results that fit your budget.",
     "missionTitle": "Our Mission",
-    "missionText": "We believe that everyone deserves stunning, magazine-quality photos without the high price tag, combining expert skill with unmatched value."
+    "missionText": "I believe that everyone deserves stunning, magazine-quality photos without the high price tag, combining expert skill with unmatched value."
   },
   "contact": {
     "title": "Get In Touch",

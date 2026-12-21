@@ -3,13 +3,14 @@
   const selector = 'header h1,header h2,header h3,header p,header a,header button,header img,main h1,main h2,main h3,main h4,main p,main a,main button,main img,main section,main article,main .hero,main .sl-gallery,footer h1,footer h2,footer h3,footer p,footer a,footer button,footer img';
   const nodes = Array.from(document.querySelectorAll(selector));
   nodes.forEach((node, index) => { node.dataset.visualId = `visual-${index}`; });
+  document.querySelectorAll('main .line, main .divider, main .st-line').forEach((node, i) => { node.dataset.visualId = `visual-${1000 + i}`; node.dataset.visualLine = '1'; node.setAttribute('aria-label', `Divider line ${i + 1}`); nodes.push(node); });
   const allNodes = [...nodes];
   const safePath = (value) => typeof value === 'string' && (/^\/images\/[\w\s.()/%-]+\.(?:jpe?g|png|webp|gif)$/i.test(value) || /^https:\/\/[\w.-]+(?:\/[\w\s./%()-]*)?\.(?:jpe?g|png|webp|gif)(?:\?.*)?$/i.test(value));
   const root = document.documentElement;
   let overlay;
   function applyItem(node, edit) {
     if (!node || !edit || typeof edit !== 'object') return;
-    node.hidden = Boolean(edit.deleted);
+    if (node.dataset.visualLine) node.style.visibility = edit.deleted ? 'hidden' : ''; else node.hidden = Boolean(edit.deleted);
     if (typeof edit.text === 'string' && node.children.length === 0) node.textContent = edit.text;
     if (node.tagName === 'IMG') {
       if (safePath(edit.src)) { node.src = edit.src; const link = node.closest('a.lightbox'); if (link) link.href = safePath(edit.fullSrc) ? edit.fullSrc : edit.src.replace(/-small(?=\.[^.]+$)/i, ''); }
@@ -47,7 +48,10 @@
       if (block.type === 'button') { el.href = safeLink(block.href || '') ? block.href : '#'; el.style.textDecoration = 'none'; el.style.display = 'inline-block'; }
       if (block.type === 'section') el.style.minHeight = '120px';
     }
-    applyStyles(el, block.style || {}, true); el.style.zIndex = String(Number(block.style?.zIndex) || 2); return el;
+    applyStyles(el, block.style || {}, true);
+    const line = /^block-(v?)line-/.exec(block.id);
+    if (line) { el.textContent = ''; el.style.padding = '0'; el.style.minHeight = '0'; if (line[1]) el.style.width = '2px'; else el.style.height = '2px'; }
+    el.style.zIndex = String(Number(block.style?.zIndex) || 2); return el;
   }
   function addCustomPageLinks(layout) {
     const pages = layout?.pages || {};

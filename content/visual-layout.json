@@ -9,53 +9,6 @@
         }
       },
       "blocks": []
-    },
-    "/pages/ester-egg/": {
-      "items": {},
-      "blocks": [
-        {
-          "id": "block-b804cfc1-bff4-4dc0-b1f9-1e180485b699",
-          "type": "text",
-          "name": "Page title",
-          "text": "ester egg",
-          "style": {
-            "x": 6,
-            "y": 34,
-            "widthPct": 88,
-            "height": 80,
-            "fontSize": 38,
-            "zIndex": 2,
-            "color": "#352a24",
-            "backgroundColor": "#ffffff",
-            "textAlign": "left"
-          }
-        },
-        {
-          "id": "block-6c042e6e-4731-4b5e-aa59-9a7a32818440",
-          "type": "image",
-          "name": "Image",
-          "text": "Add your text here",
-          "src": "/images/admin/Capture-1797881708407-77c0a4.png",
-          "href": "/contact/",
-          "alt": "",
-          "columns": 3,
-          "gap": 8,
-          "images": [],
-          "style": {
-            "x": 20.580108198085732,
-            "y": 176,
-            "widthPct": 50,
-            "height": 260,
-            "fontSize": 18,
-            "radius": 8,
-            "zIndex": 2,
-            "color": "#352a24",
-            "backgroundColor": "#ffffff",
-            "textAlign": "left"
-          }
-        }
-      ],
-      "title": "ester egg"
     }
   }
 }
